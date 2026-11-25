@@ -1,5 +1,1 @@
-Draft for owner review — Mizupuku (provisional)
-• New café-inspired identity, launcher artwork and Japanese-designed fonts.
-• Improved theme consistency and readable accent colors.
-• Existing package identity and local database schema retained.
-• Hydration settings and existing records retained.
+See today's intake, quick amounts and recent entries on a simpler Today screen. The widget adapts to the available space. Clearing water while beverage tracking is off preserves other drinks, and Undo restores the entries that were cleared.

@@ -1,7 +1,7 @@
 # Mizupuku policy for owner review
 
 Mizupuku Privacy Policy
-Previously HydroNudge; the Android package remains app.hydronudge.
+Android package: com.tiniflegar.mizupuku
 
 Publisher: Tini Flegar
 Support and privacy contact: tini.flegar@gmail.com

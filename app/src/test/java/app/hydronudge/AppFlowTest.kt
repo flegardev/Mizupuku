@@ -30,17 +30,19 @@ class AppFlowTest {
     @Test fun launchLogWaterCustomAmountAndSwitchToDarkTheme() {
         val app=compose.activity.application as HydroApplication
         runBlocking { app.repository.clearAll(); app.preferences.save(HydroSettings(goalMl=2500)) }
-        compose.waitUntil(20000) { compose.onAllNodesWithText("0% completed").fetchSemanticsNodes().isNotEmpty() }
+        val total = compose.onNodeWithTag("today-water-total")
+        compose.waitUntil(20000) { compose.onAllNodesWithTag("today-water-total").fetchSemanticsNodes().isNotEmpty() }
+        total.assertTextEquals("0 mL")
         screenshot("dashboard-light-empty")
         compose.onNodeWithText("+ 250 mL").performScrollTo().performClick()
-        compose.waitUntil(10000) { compose.onAllNodesWithText("10% completed").fetchSemanticsNodes().isNotEmpty() }
+        compose.waitUntil(10000) { compose.onAllNodes(hasTestTag("today-water-total") and hasText("250 mL")).fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithContentDescription("Dismiss").performClick()
-        compose.onNodeWithText("Custom amount").performScrollTo().performClick()
+        compose.onNodeWithTag("choose-drink").performScrollTo().performClick()
         compose.waitUntil(10000) { compose.onAllNodesWithTag("drink-editor").fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithTag("drink-name").assertDoesNotExist()
         compose.onNodeWithTag("category:MILK").assertDoesNotExist()
         compose.onNodeWithText("Save water").assertIsDisplayed().performClick()
-        compose.waitUntil(10000) { compose.onAllNodesWithText("20% completed").fetchSemanticsNodes().isNotEmpty() }
+        compose.waitUntil(10000) { compose.onAllNodes(hasTestTag("today-water-total") and hasText("500 mL")).fetchSemanticsNodes().isNotEmpty() }
         compose.onAllNodesWithText("Settings").onLast().performClick()
         compose.onNode(hasScrollAction()).performScrollToNode(hasText("Dark"))
         compose.onNodeWithText("Dark").performClick()
@@ -48,7 +50,7 @@ class AppFlowTest {
         compose.waitForIdle()
         compose.onNode(hasScrollAction()).performScrollToIndex(0)
         screenshot("dashboard-dark-logged")
-        compose.onNodeWithText("20% completed").assertExists()
+        total.assertTextEquals("500 mL")
     }
 
 }

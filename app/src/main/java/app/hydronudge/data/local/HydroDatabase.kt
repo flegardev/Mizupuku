@@ -1,6 +1,7 @@
 package app.hydronudge.data.local
 
 import androidx.room.*
+import app.hydronudge.domain.isWater
 import kotlinx.coroutines.flow.Flow
 import java.util.UUID
 
@@ -44,8 +45,17 @@ interface DrinkDao {
     @Query("DELETE FROM drinks WHERE id = :id")
     suspend fun delete(id: String)
 
-    @Query("DELETE FROM drinks WHERE timestamp >= :start AND timestamp < :endExclusive")
-    suspend fun deleteBetween(start: Long, endExclusive: Long)
+    @Delete
+    suspend fun deleteEntries(entries: List<DrinkEntry>): Int
+
+    @Transaction
+    suspend fun takeBetween(start: Long, endExclusive: Long, includeBeverages: Boolean): List<DrinkEntry> {
+        val entries = entriesBetween(start, endExclusive).filter { includeBeverages || it.isWater() }
+        if (entries.isNotEmpty()) {
+            check(deleteEntries(entries) == entries.size)
+        }
+        return entries
+    }
 
     @Query("DELETE FROM drinks")
     suspend fun deleteAll()

@@ -147,11 +147,11 @@ class HydroViewModel(application: Application) : AndroidViewModel(application) {
 
     fun clearToday() = perform {
         val current = state.value
-        val toClear = if (current.settings.beverageTrackingEnabled) current.todayAllBeverages else current.today
-        if (toClear.isEmpty()) return@perform
         val w = current.todayWindow
-        app.repository.deleteRange(w.start, w.endExclusive)
-        events.send(Feedback("Cleared ${toClear.size} entries from today", undoBatch = toClear))
+        val deleted = app.repository.deleteRange(w.start, w.endExclusive, current.settings.beverageTrackingEnabled)
+        if (deleted.isNotEmpty()) {
+            events.send(Feedback("Cleared ${deleted.size} entries from today", undoBatch = deleted))
+        }
     }
 
     fun undo(event: Feedback) = perform {

@@ -331,16 +331,6 @@ fun SettingsScreen(
                     ) { Text("Save tile amount") }
                 }
                 SettingsDisclosure("Home-screen widget studio", "settings:widget-studio") {
-                    Text("Widget layout preset (12 native styles)", style = MaterialTheme.typography.labelLarge)
-                    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        WidgetPreset.entries.forEach { preset ->
-                            FilterChip(
-                                selected = settings.widgetPreset == preset,
-                                onClick = { save(settings.copy(widgetPreset = preset)) },
-                                label = { Text(preset.title) }
-                            )
-                        }
-                    }
                     Text("Widget surface theme", style = MaterialTheme.typography.labelLarge)
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         WidgetThemeStyle.entries.forEach { wStyle ->

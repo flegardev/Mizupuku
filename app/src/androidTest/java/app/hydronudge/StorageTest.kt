@@ -17,6 +17,34 @@ import org.junit.runner.RunWith
 @RunWith(AndroidJUnit4::class)
 class StorageTest {
     private val context = ApplicationProvider.getApplicationContext<Context>()
+
+    @Test fun clearWaterAndUndoPreserveHiddenAndNewRecords() = runBlocking {
+        val database = Room.inMemoryDatabaseBuilder(context, HydroDatabase::class.java).build()
+        try {
+            val repository = DrinkRepository(database.drinks())
+            val water = DrinkEntry(id = "water", name = "Water", category = "WATER", amountMl = 250, timestamp = 100, note = "Before lunch")
+            val beverage = water.copy(id = "tea", name = "Tea", category = "TEA")
+            val tomorrow = water.copy(id = "tomorrow", timestamp = 200)
+            val newWater = water.copy(id = "new", timestamp = 120)
+            listOf(water, beverage, tomorrow).forEach { repository.addBeverage(it, true) }
+
+            val deleted = repository.deleteRange(100, 200, includeBeverages = false)
+            assertEquals(listOf(water), deleted)
+            assertEquals(setOf(beverage, tomorrow), repository.all().toSet())
+            repository.add(newWater)
+            assertEquals(1, repository.restoreMany(deleted))
+            assertEquals(0, repository.restoreMany(deleted))
+            assertEquals(setOf(water, beverage, tomorrow, newWater), repository.all().toSet())
+
+            val allDeleted = repository.deleteRange(100, 200, includeBeverages = true)
+            assertEquals(setOf(water, beverage, newWater), allDeleted.toSet())
+            assertEquals(listOf(tomorrow), repository.all())
+            assertEquals(3, repository.restoreMany(allDeleted))
+        } finally {
+            database.close()
+        }
+    }
+
     @Test fun databaseSurvivesReopenAndEditsDeletesAndDeduplicates() = runBlocking {
         val name = "test-${System.nanoTime()}.db"
         fun open() = Room.databaseBuilder(context, HydroDatabase::class.java,name).build()

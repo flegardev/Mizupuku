@@ -36,12 +36,13 @@ class MinimalInterfaceTest {
             var history by remember {mutableStateOf(false)}
             HydroTheme(state.settings) {
                 if(history) HistoryScreen(state,{}, {})
-                else Dashboard(state,{}, {}, {}, {}, {}, {history=true})
+                else Dashboard(state, {}, {}, {}, {}, onOpenHistory = { history = true })
             }
         }
         compose.onNodeWithTag("dashboard-list").performScrollToNode(hasTestTag("drink:recent:4"))
         compose.onNodeWithTag("drink:recent:0").assertDoesNotExist()
-        compose.onNodeWithTag("view-all-water").performScrollTo().performClick()
+        compose.onNodeWithTag("dashboard-list").performScrollToNode(hasTestTag("view-all-water"))
+        compose.onNodeWithTag("view-all-water").performClick()
         compose.onNodeWithTag("history-list").performScrollToNode(hasTestTag("drink:recent:0"))
         compose.onNodeWithTag("drink:recent:0").assertIsDisplayed()
         assertEquals(5,state.entries.size)

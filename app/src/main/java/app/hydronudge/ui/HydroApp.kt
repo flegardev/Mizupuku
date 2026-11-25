@@ -107,7 +107,7 @@ fun HydroApp(state: HydroState, model: HydroViewModel) {
                 CircularProgressIndicator()
             }
         } else {
-            OceanBackground(Modifier.fillMaxSize().padding(padding)) {
+            Surface(Modifier.fillMaxSize().padding(padding), color = MaterialTheme.colorScheme.background) {
                 Row(Modifier.fillMaxSize()) {
                     if (useNavigationRail) {
                         NavigationRail(
@@ -161,12 +161,9 @@ fun HydroApp(state: HydroState, model: HydroViewModel) {
                                     addDrink = { adding = true },
                                     edit = { editingId = it.id },
                                     delete = model::delete,
-                                    settings = { nav.navigate("settings") },
-                                    history = { nav.navigate("history") { launchSingleTop = true } },
                                     onLogFavorite = model::logFavorite,
-                                    onDeleteFavorite = model::deleteFavorite,
                                     onClearToday = model::clearToday,
-                                    onSaveSettings = model::saveSettings
+                                    onOpenHistory = { nav.navigate("history") { launchSingleTop = true } }
                                 )
                             }
                             composable("history") {

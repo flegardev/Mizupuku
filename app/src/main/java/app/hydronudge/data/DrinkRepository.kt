@@ -42,9 +42,10 @@ class DrinkRepository(private val dao: DrinkDao, private val onChanged: suspend 
         onChanged()
     }
 
-    suspend fun deleteRange(start: Long, endExclusive: Long) {
-        dao.deleteBetween(start, endExclusive)
-        onChanged()
+    suspend fun deleteRange(start: Long, endExclusive: Long, includeBeverages: Boolean): List<DrinkEntry> {
+        val deleted = dao.takeBetween(start, endExclusive, includeBeverages)
+        if (deleted.isNotEmpty()) onChanged()
+        return deleted
     }
 
     suspend fun restore(entry: DrinkEntry): Boolean {
