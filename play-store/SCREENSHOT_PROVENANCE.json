@@ -1,5 +1,31 @@
 [
   {
+    "file": "play-store/screenshots/release-1.1.0/phone/01-today.png",
+    "source": "Disposable Android 17 (API 37) emulator. Fictional data entered through app UI.",
+    "sourceCapturedAt": "2026-11-25T13:36:29.107570+00:00",
+    "sourceSha256": "620b2ba3285c10f6e7c5a21853ab7d8b46e8e7bda487bc2a71297dd4d3590e57",
+    "sha256": "620b2ba3285c10f6e7c5a21853ab7d8b46e8e7bda487bc2a71297dd4d3590e57",
+    "size": [
+      1080,
+      2160
+    ],
+    "mode": "RGBA",
+    "release": "1.1.0"
+  },
+  {
+    "file": "play-store/screenshots/release-1.1.0/phone/02-history.png",
+    "source": "Disposable Android 17 (API 37) emulator. Fictional data entered through app UI.",
+    "sourceCapturedAt": "2026-11-25T13:36:33.384413+00:00",
+    "sourceSha256": "700bf5920234ddef20f30fdf7f2e0d6274a5d7e1a541653ab9337092051513fa",
+    "sha256": "700bf5920234ddef20f30fdf7f2e0d6274a5d7e1a541653ab9337092051513fa",
+    "size": [
+      1080,
+      2160
+    ],
+    "mode": "RGBA",
+    "release": "1.1.0"
+  },
+  {
     "file": "play-store/screenshots/phone/01-light-home.png",
     "source": "kissaten/evidence/hydronudge/screenshots/matrix-standard/light-home.png",
     "sourceCapturedAt": "2026-11-11T21:09:44.522711+01:00",
