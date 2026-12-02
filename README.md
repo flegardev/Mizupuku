@@ -2,13 +2,13 @@
 
 **13 November release preparation:** [current readiness, checks and owner actions](play-launch/RELEASE_READINESS.md). [Public privacy policy](https://hydronudge-privacy.vercel.app/mizupuku/). Production remains blocked; the older verification figures below describe the earlier source checkpoint.
 
-Previously HydroNudge. The existing offline Android application, updated in place. Application IDs, Room schema identities, existing preference/action identifiers and source signing configuration are retained.
+Previously HydroNudge. Current builds use `com.tiniflegar.mizupuku`. Devices running the legacy `app.hydronudge` package install this build separately. Export a full JSON backup in the legacy app, then import it in Mizupuku to transfer supported records.
 
 **Production status: BLOCKED.** This repository contains source and review materials. No Android/Play release is implied. Branding clearance, owner signing identity, Console/health declarations and broader stability, physical-device, minimum-API and accessibility checks remain open.
 
 ## Review
 
-- [Engineering report](KISSATEN_REPORT.md): real changes, file list, exact historical commands, test results, preservation checks and blockers.
+- [Historical engineering report](KISSATEN_REPORT.md): changes, commands and test evidence for the earlier source checkpoint.
 - [Store assets and metadata drafts](play-store/), [actual screenshots](verification/GALLERY.html), [contact sheet](verification/contact-sheet.jpg).
 - [Verification evidence](verification/evidence/), [brand guide](verification/BRAND_GUIDE.md), [name investigation](verification/research/BRAND_CLEARANCE.md), [runtime limitations](verification/research/RUNTIME_LIMITS.md).
 - [Licenses](THIRD_PARTY_NOTICES.md) and original artifact notices in `licenses/`.
