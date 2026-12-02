@@ -13,7 +13,7 @@
 | Data safety | Local processing; no app-controlled server collection/analytics. Review all distributed versions and user-initiated export/share exemptions under Google's definitions |
 | Encryption | No added app database/backup encryption; do not claim encrypted exports. Server-transit question may be N/A for an offline app |
 | Deletion | Record controls and Android app-storage controls; exports separate. No remote account exists |
-| Privacy | https://hydronudge-privacy.vercel.app/mizupuku/ |
+| Privacy | https://hydronudge-privacy.vercel.app/ |
 | IARC | Owner answers actual questionnaire; no rating/certification invented |
 | Government/financial | No government affiliation or financial service found; owner confirms actual questions. A bill reminder is not payment processing |
 | Health | Water/wellness tracking is a health feature. Review Nutrition and Weight Management against the actual form. The Personal-account eligibility support decision is not verified. Do not select No health features or misclassify the app. |
