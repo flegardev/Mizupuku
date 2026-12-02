@@ -1,6 +1,6 @@
 # Mizupuku — provisional Kissaten edition
 
-**13 November release preparation:** [current readiness, checks and owner actions](play-launch/RELEASE_READINESS.md). [Public privacy policy](https://hydronudge-privacy.vercel.app/mizupuku/). Production remains blocked; the older verification figures below describe the earlier source checkpoint.
+**13 November release preparation:** [current readiness, checks and owner actions](play-launch/RELEASE_READINESS.md). [Public privacy policy](https://hydronudge-privacy.vercel.app/). Production remains blocked; the older verification figures below describe the earlier source checkpoint.
 
 Previously HydroNudge. Current builds use `com.tiniflegar.mizupuku`. Devices running the legacy `app.hydronudge` package install this build separately. Export a full JSON backup in the legacy app, then import it in Mizupuku to transfer supported records.
 

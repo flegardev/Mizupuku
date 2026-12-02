@@ -6,7 +6,7 @@
 
 Proposed Play package `com.tiniflegar.mizupuku` (Console reports available). Source namespace `app.hydronudge` remains internal. Validation code `1` is not a Console-confirmed release version. Baseline `48b6690a661190bbd8a59d3de6d709ccbfd4270e`; release branch `codex/play-launch-20261113`.
 
-Build exit 0; 43 host tests, 0 failures. Lint: `{"debug": {"available": true, "errors": 0, "warnings": 29}, "release": {"available": true, "errors": 0, "warnings": 29}}`. Privacy: https://hydronudge-privacy.vercel.app/mizupuku/. See TEST_RESULTS.md, SECURITY_REPORT.md, DEVICE_TEST_MATRIX.md, ASSET_VALIDATION.md and ARTIFACT_HASHES.md.
+Build exit 0; 43 host tests, 0 failures. Lint: `{"debug": {"available": true, "errors": 0, "warnings": 29}, "release": {"available": true, "errors": 0, "warnings": 29}}`. Privacy: https://hydronudge-privacy.vercel.app/. See TEST_RESULTS.md, SECURITY_REPORT.md, DEVICE_TEST_MATRIX.md, ASSET_VALIDATION.md and ARTIFACT_HASHES.md.
 
 ## A. Autonomous work
 

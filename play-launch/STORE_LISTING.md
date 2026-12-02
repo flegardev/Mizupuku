@@ -8,7 +8,7 @@ Prepared English copy; names remain provisional. No listing was saved/submitted.
 - Short description (57/80): Log water, set optional goals and enjoy gentle reminders.
 - Recommended category: Health & Fitness. Price: Free. Ads: No. Login: None.
 - Support: tini.flegar@gmail.com, owner-approved. No postal address, phone or organization status invented.
-- Privacy: https://hydronudge-privacy.vercel.app/mizupuku/ — anonymous HTTPS/content verification is recorded separately.
+- Privacy: https://hydronudge-privacy.vercel.app/ — anonymous HTTPS/content verification is recorded separately.
 - Locale: en-US draft; use the actual existing locale after inspection, including historical en-IN where applicable. Japanese copy is omitted pending language review.
 - Countries: recommend Slovenia/SI initially; not an owner selection and nothing saved in Console.
 
