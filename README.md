@@ -1,4 +1,14 @@
-# Mizupuku — provisional Kissaten edition
+# Mizupuku
+
+An offline-first Android hydration app in the Kissaten family.
+
+[Screenshots](verification/GALLERY.html) · [Build guide](#build-locally) · [FlegarDev portfolio](https://flegardev-portfolio.vercel.app/)
+
+## Project status
+
+The public branch documents the provisional release checkpoint and its migration from HydroNudge. Validate a backup import on a disposable emulator before relying on migration from the legacy package.
+
+Source entry points are organized in `app`, `verification`. See [security reporting](SECURITY.md) for sensitive findings.
 
 **13 November release preparation:** [current readiness, checks and owner actions](play-launch/RELEASE_READINESS.md). [Public privacy policy](https://hydronudge-privacy.vercel.app/). Production remains blocked; the older verification figures below describe the earlier source checkpoint.
 
